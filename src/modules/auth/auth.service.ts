@@ -2,6 +2,7 @@ import { pool } from "../../db";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import config from "../../config";
+
 const registerUserIntoDB = async (payload: IRegisterUser) => {
   const { name, email, password, role } = payload;
   const hashPassword = await bcrypt.hash(password, 10);
