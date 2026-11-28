@@ -6,6 +6,7 @@ import express, {
 import dotenv from "dotenv";
 import { authRoute } from "./modules/auth/auth.route";
 import { eventsRoute } from "./modules/events/events.route";
+import { bookingsRoute } from "./modules/bookings/bookings.route";
 
 dotenv.config();
 const app: Application = express();
@@ -16,6 +17,7 @@ app.use(express.text());
 
 app.use("/api/v1/auth", authRoute);
 app.use("/api/v1/events", eventsRoute);
+app.use("/api/v1/bookings", bookingsRoute);
 
 app.get("/", (req: Request, res: Response) => {
   // console.log(req)
