@@ -133,7 +133,90 @@ const getUserBookingsFromDB = async (attendeeId: number) => {
   return result.rows;
 };
 
+const bookingsCancelInfoDB = async (bookingsId: number, attendeeId: number) => {
+  if (!Number.isInteger(bookingsId) || bookingsId <= 0) {
+    const error: any = new Error("Invalid booking ID!");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // console.log(bookingsId, attendeeId);
+  const bookings = await pool.query(
+    `
+        SELECT *
+        FROM bookings
+        WHERE id = $1
+    `,
+    [bookingsId],
+  );
+
+  if (bookings.rowCount === 0) {
+    const error: any = new Error("Booking not found!");
+    error.statusCode = 404;
+    throw error;
+  }
+  // console.log("attendee ID from bookings");
+  // console.log("attendee");
+
+  if (bookings.rows[0].attendee_id !== attendeeId) {
+    const error: any = new Error(
+      "You are not authorized to cancel this booking!",
+    );
+    error.statusCode = 403;
+    throw error;
+  }
+
+  if (bookings.rows[0].status === "cancelled") {
+    const error: any = new Error("Booking is already cancelled!");
+    error.statusCode = 409;
+    throw error;
+  }
+  // console.log(bookings.rows[0].event_id);
+  const events = await pool.query(
+    `
+        SELECT *
+        FROM events
+        WHERE id = $1
+    `,
+    [bookings.rows[0].event_id],
+  );
+  // console.log(events.rows[0].date);
+
+  if (new Date(events.rows[0].date).getTime() <= Date.now()) {
+    const error: any = new Error(
+      "Cannot cancel booking after the event has started!",
+    );
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const cancelResult = await pool.query(
+    `
+      UPDATE bookings
+      SET
+        status = 'cancelled',
+        updated_at = NOW()
+      WHERE id = $1
+      RETURNING *
+      `,
+    [bookingsId],
+  );
+
+  // 7. Return booked seats to event
+  await pool.query(
+    `
+      UPDATE events
+      SET
+        available_seats = available_seats + $1,
+        updated_at = NOW()
+      WHERE id = $2
+      `,
+    [bookings.tickets_booked, bookings.event_id],
+  );
+  return cancelResult.rows[0];
+};
 export const bookingsService = {
   createBookingsIntoDB,
   getUserBookingsFromDB,
+  bookingsCancelInfoDB,
 };

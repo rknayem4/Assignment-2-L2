@@ -180,3 +180,69 @@ Method : POST | URL : /api/v1/bookings | Time : 1795961346001
 Method : POST | URL : /api/v1/bookings | Time : 1795961354410
 
 Method : GET | URL : /api/v1/bookings | Time : 1795962704816
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795965357936
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795965386442
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795965588913
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795965625468
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795965659103
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795965797503
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795965902627
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795965916361
+
+Method : PATCH | URL : /api/v1/bookings/2/cancel | Time : 1795965955081
+
+Method : PATCH | URL : /api/v1/bookings/2/cancel | Time : 1795966042110
+
+Method : PATCH | URL : /api/v1/bookings/3/cancel | Time : 1795966049847
+
+Method : PATCH | URL : /api/v1/bookings/3/cancel | Time : 1795966243363
+
+Method : PATCH | URL : /api/v1/bookings/-3/cancel | Time : 1795966401016
+
+Method : PATCH | URL : /api/v1/bookings/-3/cancel | Time : 1795966450159
+
+Method : PATCH | URL : /api/v1/bookings/3/cancel | Time : 1795966486663
+
+Method : PATCH | URL : /api/v1/bookings/1/cancel | Time : 1795966546671
+
+Method : PATCH | URL : /api/v1/bookings/2/cancel | Time : 1795966554548
+
+Method : PATCH | URL : /api/v1/bookings/2/cancel | Time : 1795966659149
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795966667582
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795966704856
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795966735722
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795966796882
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795967029407
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795967065639
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795967163608
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795967179642
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795967193825
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795967579160
+
+Method : PATCH | URL : /api/v1/bookings/7/cancel | Time : 1795967584070
+
+Method : PATCH | URL : /api/v1/bookings/8/cancel | Time : 1795967630195
+
+Method : PATCH | URL : /api/v1/bookings/8/cancel | Time : 1795967703131
+
+Method : PATCH | URL : /api/v1/bookings/9/cancel | Time : 1795967712524
+
+Method : GET | URL : /api/v1/bookings | Time : 1795967936600

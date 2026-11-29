@@ -43,7 +43,32 @@ const getUserBookings = async (req: Request, res: Response) => {
   }
 };
 
+const bookingsCancel = async (req: Request, res: Response) => {
+  try {
+    // const attendeeId = req.params.id ;
+    const attendeeId = Number(req.user.id);
+    const bookingsId = Number(req.params.id)
+    const result = await bookingsService.bookingsCancelInfoDB(
+      bookingsId,
+      attendeeId
+    );
+
+    res.status(201).json({
+      success: true,
+      message: " Booking Canceled successfully!",
+      data: result,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 export const bookingsController = {
   createBookings,
   getUserBookings,
+  bookingsCancel,
 };
