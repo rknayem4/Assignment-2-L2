@@ -1,7 +1,11 @@
 import { pool } from "../../db";
+import { IBookingCreate } from "./bookings.interface";
 
-const createBookingsIntoDB = async (payload: IBookingCreate) => {
-  const { event_id, tickets_booked, attendeeId } = payload;
+const createBookingsIntoDB = async (
+  payload: IBookingCreate,
+  attendeeId: number,
+) => {
+  const { event_id, tickets_booked } = payload;
 
   // Validate input
   if (
@@ -102,6 +106,34 @@ const createBookingsIntoDB = async (payload: IBookingCreate) => {
   }
 };
 
+const getUserBookingsFromDB = async (attendeeId: number) => {
+  const result = await pool.query(
+    `
+    SELECT
+      b.id,
+      json_build_object(
+        'id', e.id,
+        'title', e.title,
+        'date', e.date,
+        'location', e.location
+      ) AS event,
+      b.tickets_booked,
+      b.total_price,
+      b.status,
+      b.created_at
+    FROM bookings AS b
+    INNER JOIN events AS e
+      ON b.event_id = e.id
+    WHERE b.attendee_id = $1
+    ORDER BY b.created_at DESC
+    `,
+    [attendeeId],
+  );
+
+  return result.rows;
+};
+
 export const bookingsService = {
   createBookingsIntoDB,
+  getUserBookingsFromDB,
 };

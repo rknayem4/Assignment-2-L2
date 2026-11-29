@@ -30,15 +30,10 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
     });
   }
 
-  if (user.rows[0].role !== "organizer") {
-    res.status(403).json({
-      success: false,
-      message: "Unauthorized access!",
-    });
-  }
+
 
   req.user = decode;
-  console.log(req.user)
+  // console.log(req.user)
 
   next();
 };

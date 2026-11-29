@@ -4,8 +4,12 @@ import { bookingsService } from "./bookings.service";
 const createBookings = async (req: Request, res: Response) => {
   try {
     // const attendeeId = req.params.id ;
+    const attendeeId = Number(req.user.id);
+    const result = await bookingsService.createBookingsIntoDB(
+      req.body,
+      attendeeId,
+    );
 
-    const result = await bookingsService.createBookingsIntoDB(req.body);
     res.status(201).json({
       success: true,
       message: "Event Booking successfully!",
@@ -20,6 +24,26 @@ const createBookings = async (req: Request, res: Response) => {
   }
 };
 
+const getUserBookings = async (req: Request, res: Response) => {
+  try {
+    const attendeeId = Number(req.user.id);
+
+    const result = await bookingsService.getUserBookingsFromDB(attendeeId);
+
+    res.status(200).json({
+      success: true,
+      message: "Bookings retrieved successfully",
+      data: result,
+    });
+  } catch (error: any) {
+    res.status(error?.statusCode || 500).json({
+      success: false,
+      message: error?.message || "Something went wrong!",
+    });
+  }
+};
+
 export const bookingsController = {
   createBookings,
+  getUserBookings,
 };

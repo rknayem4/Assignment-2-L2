@@ -146,3 +146,37 @@ Method : GET | URL : /api/v1/events/10 | Time : 1795948674230
 Method : GET | URL : /api/v1/events/10 | Time : 1795950847406
 
 Method : GET | URL : /api/v1/events/9 | Time : 1795950860200
+
+Method : PATCH | URL : /api/v1/events/10 | Time : 1795951420455
+
+Method : PATCH | URL : /api/v1/events/10 | Time : 1795951450207
+
+Method : PATCH | URL : /api/v1/events/9 | Time : 1795951471455
+
+Method : PATCH | URL : /api/v1/events/8 | Time : 1795951479606
+
+Method : PATCH | URL : /api/v1/events/11 | Time : 1795951488404
+
+Method : PATCH | URL : /api/v1/events/11 | Time : 1795951552227
+
+Method : PATCH | URL : /api/v1/events/11 | Time : 1795951563359
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961240146
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961267389
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961281818
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961290636
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961303473
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961310165
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961334678
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961346001
+
+Method : POST | URL : /api/v1/bookings | Time : 1795961354410
+
+Method : GET | URL : /api/v1/bookings | Time : 1795962704816
