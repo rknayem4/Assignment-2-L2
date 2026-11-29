@@ -3,7 +3,8 @@ import { eventsService } from "./events.service";
 
 const createEvents = async (req: Request, res: Response) => {
   try {
-    const result = await eventsService.eventsCreateIntoDB(req.body);
+    const organizerId = Number(req.user.id);
+    const result = await eventsService.eventsCreateIntoDB(req.body, organizerId);
 
     res.status(201).json({
       success: true,
@@ -65,8 +66,9 @@ const getSingleEvents = async (req: Request, res: Response) => {
 
 const deletedEvents = async (req: Request, res: Response) => {
   try {
+    const organizerId = Number(req.user.id);
     const { id } = req.params;
-    const result = await eventsService.deletedEventsIntoDb(id as string);
+    const result = await eventsService.deletedEventsIntoDb(id as string, organizerId);
 
     if (result.rowCount === 0) {
       res.status(404).json({
@@ -92,6 +94,8 @@ const deletedEvents = async (req: Request, res: Response) => {
 const updateEvent = async (req: Request, res: Response) => {
   try {
     const eventId = Number(req.params.id);
+    const organizerId = Number(req.user.id);
+    // console.log(organizerId);
 
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
@@ -100,7 +104,11 @@ const updateEvent = async (req: Request, res: Response) => {
       });
     }
 
-    const result = await eventsService.eventsUpdateIntoDB(eventId, req.body);
+    const result = await eventsService.eventsUpdateIntoDB(
+      eventId,
+      req.body,
+      organizerId as number,
+    );
 
     res.status(200).json({
       success: true,

@@ -1,16 +1,8 @@
 import { pool } from "../../db";
 
-const eventsCreateIntoDB = async (payload: any) => {
-  const {
-    organizer_id,
-    title,
-    description,
-    category,
-    date,
-    location,
-    total_seats,
-    price,
-  } = payload;
+const eventsCreateIntoDB = async (payload: any, organizerId: number) => {
+  const { title, description, category, date, location, total_seats, price } =
+    payload;
 
   const result = await pool.query(
     `
@@ -29,7 +21,7 @@ const eventsCreateIntoDB = async (payload: any) => {
       RETURNING *
     `,
     [
-      organizer_id,
+      organizerId,
       title,
       description,
       category,
@@ -60,7 +52,24 @@ const getSingleEventIntoDB = async (id: string) => {
   return result;
 };
 
-const deletedEventsIntoDb = async (id: string) => {
+const deletedEventsIntoDb = async (id: string, organizerId: number) => {
+  const eventResult = await pool.query(
+    `
+        SELECT *
+        FROM events
+        WHERE id = $1
+        
+      `,
+    [id],
+  );
+
+  if (eventResult.rowCount === 0) {
+    throw new Error("Event not found");
+  }
+  if (eventResult.rows[0].organizer_id !== organizerId) {
+    throw new Error("Unauthorize access!");
+  }
+  console.log(eventResult.rows[0].organizer_id, organizerId);
   const result = await pool.query(
     `
      DELETE FROM events
@@ -71,7 +80,11 @@ const deletedEventsIntoDb = async (id: string) => {
   return result;
 };
 
-const eventsUpdateIntoDB = async (eventId: number, payload: any) => {
+const eventsUpdateIntoDB = async (
+  eventId: number,
+  payload: any,
+  organizerId: number,
+) => {
   const {
     title,
     description,
@@ -82,6 +95,19 @@ const eventsUpdateIntoDB = async (eventId: number, payload: any) => {
     available_seats,
     price,
   } = payload;
+
+  const eventResult = await pool.query(
+    `
+        SELECT *
+        FROM events
+        WHERE id = $1
+        
+      `,
+    [eventId],
+  );
+  if (eventResult.rows[0].organizer_id !== organizerId) {
+    throw new Error("Unauthorize access!");
+  }
 
   const result = await pool.query(
     `

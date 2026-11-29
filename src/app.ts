@@ -7,10 +7,14 @@ import dotenv from "dotenv";
 import { authRoute } from "./modules/auth/auth.route";
 import { eventsRoute } from "./modules/events/events.route";
 import { bookingsRoute } from "./modules/bookings/bookings.route";
+import fs from "fs";
+import logger from "./middleware/logger";
 
 dotenv.config();
 const app: Application = express();
 // const port = config.port
+
+app.use(logger)
 
 app.use(express.json());
 app.use(express.text());
