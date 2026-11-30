@@ -43,7 +43,7 @@ const loginUserIntoDB = async (payload: ILoginUser) => {
   delete user.rows[0].password;
   const accessToken = jwt.sign(
     jwtPayload,
-    process.env.JWT_SECRET_KEY as string,
+    process.env.JWT_SECRET as string,
     {
       expiresIn: "1d",
     },

@@ -9,12 +9,13 @@ import { eventsRoute } from "./modules/events/events.route";
 import { bookingsRoute } from "./modules/bookings/bookings.route";
 import fs from "fs";
 import logger from "./middleware/logger";
+import globalErrorHandler from "./middleware/globalErrorHandler";
 
 dotenv.config();
 const app: Application = express();
 // const port = config.port
 
-app.use(logger)
+app.use(logger);
 
 app.use(express.json());
 app.use(express.text());
@@ -31,5 +32,8 @@ app.get("/", (req: Request, res: Response) => {
     author: "PH",
   });
 });
+
+// Global Error Handling Middleware
+app.use(globalErrorHandler);
 
 export default app;

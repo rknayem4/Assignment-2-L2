@@ -45,10 +45,37 @@ const getAllEventsIntoDb = async () => {
 const getSingleEventIntoDB = async (id: string) => {
   const result = await pool.query(
     `
-      SELECT * FROM events WHERE id=$1
-      `,
+    SELECT
+      e.id,
+      e.title,
+      e.description,
+      e.category,
+      e.date,
+      e.location,
+      e.total_seats,
+      e.available_seats,
+      e.price,
+      e.organizer_id,
+
+      json_build_object(
+        'id', u.id,
+        'name', u.name,
+        'email', u.email
+      ) AS organizer,
+
+      e.created_at,
+      e.updated_at
+
+    FROM events AS e
+
+    INNER JOIN users AS u
+      ON e.organizer_id = u.id
+
+    WHERE e.id = $1
+    `,
     [id],
   );
+
   return result;
 };
 
@@ -69,7 +96,7 @@ const deletedEventsIntoDb = async (id: string, organizerId: number) => {
   if (eventResult.rows[0].organizer_id !== organizerId) {
     throw new Error("Unauthorize access!");
   }
-  console.log(eventResult.rows[0].organizer_id, organizerId);
+  // console.log(eventResult.rows[0].organizer_id, organizerId);
   const result = await pool.query(
     `
      DELETE FROM events

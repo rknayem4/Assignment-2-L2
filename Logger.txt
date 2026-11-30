@@ -246,3 +246,71 @@ Method : PATCH | URL : /api/v1/bookings/8/cancel | Time : 1795967703131
 Method : PATCH | URL : /api/v1/bookings/9/cancel | Time : 1795967712524
 
 Method : GET | URL : /api/v1/bookings | Time : 1795967936600
+
+Method : POST | URL : /api/v1/auth/signup | Time : 1795970588458
+
+Method : POST | URL : /api/v1/auth/login | Time : 1795970629506
+
+Method : POST | URL : /api/v1/auth/login | Time : 1795970679843
+
+Method : POST | URL : /api/v1/auth/login | Time : 1795970715095
+
+Method : POST | URL : /api/v1/events | Time : 1795970839512
+
+Method : GET | URL : /api/v1/events | Time : 1795970856664
+
+Method : GET | URL : /api/v1/events | Time : 1795971018692
+
+Method : GET | URL : /api/v1/events/8 | Time : 1795975252709
+
+Method : GET | URL : /api/v1/events/8 | Time : 1795975515401
+
+Method : GET | URL : /api/v1/events/13 | Time : 1795976396634
+
+Method : GET | URL : /api/v1/events/12 | Time : 1795976403050
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976506399
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976543362
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976582408
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976623397
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976656485
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976673479
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976690963
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976700326
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976720236
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976766801
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976794658
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976799105
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1795976807826
+
+Method : POST | URL : /api/v1/bookings | Time : 1795977118361
+
+Method : GET | URL : /api/v1/bookings | Time : 1795977287390
+
+Method : PATCH | URL : /api/v1/bookings/9/cancel | Time : 1795977316530
+
+Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1795977339922
+
+Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1795977351267
+
+Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1796033712862
+
+Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1796033785318
+
+Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1796034077900
+
+Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1796034391887
+
+Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1796034405991
