@@ -18,6 +18,11 @@ const createBookingsIntoDB = async (
     error.statusCode = 400;
     throw error;
   }
+  if (!Number.isInteger(event_id) || event_id <= 0) {
+    const error: any = new Error("Invalid booking information!");
+    error.statusCode = 404;
+    throw error;
+  }
 
   const client = await pool.connect();
 

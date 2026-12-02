@@ -159,7 +159,9 @@ const deletedEventsIntoDb = async (id: string, organizerId: number) => {
   );
 
   if (eventResult.rowCount === 0) {
-    throw new Error("Event not found");
+    const error: any = new Error("Event not found");
+    error.statusCode = 404;
+    throw error;
   }
   if (eventResult.rows[0].organizer_id !== organizerId) {
     throw new Error("Unauthorize access!");
