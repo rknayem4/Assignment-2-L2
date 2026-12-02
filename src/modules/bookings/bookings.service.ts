@@ -211,7 +211,7 @@ const bookingsCancelInfoDB = async (bookingsId: number, attendeeId: number) => {
         updated_at = NOW()
       WHERE id = $2
       `,
-    [bookings.tickets_booked, bookings.event_id],
+    [bookings.rows[0].tickets_booked, bookings.rows[0].event_id],
   );
   return cancelResult.rows[0];
 };

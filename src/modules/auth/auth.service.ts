@@ -2,6 +2,8 @@ import { pool } from "../../db";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import config from "../../config";
+import { ILoginUser, IRegisterUser } from "./auth.interface";
+import { IJwtPayload } from "../../middleware/user.interface";
 
 const registerUserIntoDB = async (payload: IRegisterUser) => {
   const { name, email, password, role } = payload;
@@ -34,12 +36,11 @@ const loginUserIntoDB = async (payload: ILoginUser) => {
     throw new Error("Invalid Email or Password !!");
   }
   // console.log(matchPassword)
-  const jwtPayload = {
+  const jwtPayload : IJwtPayload = {
     id: user.rows[0].id,
-    email: user.rows[0].email,
     role: user.rows[0].role,
-    // password: user.rows[0].password,
   };
+  // console.log(jwtPayload);
   delete user.rows[0].password;
   const accessToken = jwt.sign(
     jwtPayload,

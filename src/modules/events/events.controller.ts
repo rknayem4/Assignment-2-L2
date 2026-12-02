@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { eventsService } from "./events.service";
+import { pool } from "../../db";
 
 const createEvents = async (req: Request, res: Response) => {
   try {
@@ -53,7 +54,7 @@ const getSingleEvents = async (req: Request, res: Response) => {
     res.status(200).json({
       success: true,
       message: "Event get successfully!",
-      data: result.rows,
+      data: result.rows[0],
     });
   } catch (error: any) {
     res.status(500).json({
@@ -122,6 +123,7 @@ const updateEvent = async (req: Request, res: Response) => {
     });
   }
 };
+
 
 export const eventsController = {
   createEvents,

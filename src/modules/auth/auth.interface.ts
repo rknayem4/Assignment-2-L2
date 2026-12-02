@@ -1,11 +1,11 @@
-interface IRegisterUser {
+export interface IRegisterUser {
   name: string;
   email: string;
   password: string;
   role?: string;
 }
 
-interface ILoginUser {
+export interface ILoginUser {
   email: string;
   password: string;
 }

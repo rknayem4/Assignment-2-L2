@@ -314,3 +314,105 @@ Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1796034077900
 Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1796034391887
 
 Method : PATCH | URL : /api/v1/bookings/10/cancel | Time : 1796034405991
+
+Method : POST | URL : /api/v1/auth/signup | Time : 1796136777329
+
+Method : POST | URL : /api/v1/events | Time : 1796136802010
+
+Method : POST | URL : /api/v1/auth/login | Time : 1796136830665
+
+Method : POST | URL : /api/v1/events | Time : 1796136850147
+
+Method : POST | URL : /api/v1/events | Time : 1796137289592
+
+Method : POST | URL : /api/v1/events | Time : 1796137479402
+
+Method : POST | URL : /api/v1/events | Time : 1796137544601
+
+Method : POST | URL : /api/v1/events | Time : 1796142317592
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1796142352345
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1796142405563
+
+Method : GET | URL : /api/v1/events | Time : 1796150746219
+
+Method : GET | URL : /favicon.ico | Time : 1796150746603
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1796151175492
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1796151225064
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1796151273448
+
+Method : PATCH | URL : /api/v1/events/12 | Time : 1796151310483
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796151349617
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796151398860
+
+Method : POST | URL : /api/v1/auth/login | Time : 1796151432836
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796151450251
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796198873816
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796198899905
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796198953445
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796199020114
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796199136571
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796199544962
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796199550123
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796199555876
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796199564675
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796199585187
+
+Method : POST | URL : /api/v1/events | Time : 1796207545791
+
+Method : POST | URL : /api/v1/events | Time : 1796207556171
+
+Method : POST | URL : /api/v1/events | Time : 1796207594459
+
+Method : POST | URL : /api/v1/events | Time : 1796207617915
+
+Method : POST | URL : /api/v1/auth/login | Time : 1796208047211
+
+Method : POST | URL : /api/v1/auth/login | Time : 1796208053773
+
+Method : POST | URL : /api/v1/auth/login | Time : 1796208139285
+
+Method : POST | URL : /api/v1/auth/login | Time : 1796208349404
+
+Method : POST | URL : /api/v1/auth/login | Time : 1796208587671
+
+Method : POST | URL : /api/v1/events | Time : 1796208627696
+
+Method : POST | URL : /api/v1/events | Time : 1796208733041
+
+Method : POST | URL : /api/v1/events | Time : 1796208872622
+
+Method : POST | URL : /api/v1/events | Time : 1796208979812
+
+Method : POST | URL : /api/v1/events | Time : 1796209040802
+
+Method : PATCH | URL : /api/v1/events/13 | Time : 1796209246841
+
+Method : POST | URL : /api/v1/auth/signup | Time : 1796210527815
+
+Method : POST | URL : /api/v1/auth/login | Time : 1796210547146
+
+Method : POST | URL : /api/v1/events | Time : 1796210562207
+
+Method : POST | URL : /api/v1/events | Time : 1796210570376
+
+Method : POST | URL : /api/v1/events | Time : 1796210609312
+
+Method : POST | URL : /api/v1/events | Time : 1796210621660
