@@ -7,6 +7,18 @@ import { IJwtPayload } from "../../middleware/user.interface";
 
 const registerUserIntoDB = async (payload: IRegisterUser) => {
   const { name, email, password, role } = payload;
+
+  const existingUser = await pool.query(
+    `SELECT id FROM users WHERE email = $1`,
+    [email],
+  );
+
+  if (existingUser.rowCount !== 0) {
+    const error: any = new Error("Email already exists!");
+    error.statusCode = 409;
+    throw error;
+  }
+
   const hashPassword = await bcrypt.hash(password, 10);
   const result = await pool.query(
     `
@@ -28,28 +40,28 @@ const loginUserIntoDB = async (payload: ILoginUser) => {
     [email],
   );
   if (user.rowCount === 0) {
-    throw new Error("Invalid Email or Password !!");
+    const error: any = new Error("Invalid Email or Password!");
+    error.statusCode = 401;
+    throw error;
   }
 
   const matchPassword = await bcrypt.compare(password, user.rows[0].password);
   if (!matchPassword) {
-    throw new Error("Invalid Email or Password !!");
+    const error: any = new Error("Invalid Email or Password!");
+    error.statusCode = 401;
+    throw error;
   }
   // console.log(matchPassword)
-  const jwtPayload : IJwtPayload = {
+  const jwtPayload: IJwtPayload = {
     id: user.rows[0].id,
     role: user.rows[0].role,
   };
   // console.log(jwtPayload);
   delete user.rows[0].password;
-  const accessToken = jwt.sign(
-    jwtPayload,
-    process.env.JWT_SECRET as string,
-    {
-      expiresIn: "1d",
-    },
-  );
-  return { accessToken, user: user.rows[0] };
+  const token = jwt.sign(jwtPayload, process.env.JWT_SECRET as string, {
+    expiresIn: "1d",
+  });
+  return { token, user: user.rows[0] };
 };
 
 export const authService = {

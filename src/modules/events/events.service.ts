@@ -2,7 +2,61 @@ import { pool } from "../../db";
 
 const eventsCreateIntoDB = async (payload: any, organizerId: number) => {
   const { title, description, category, date, location, total_seats, price } =
-    payload;
+    payload || {};
+
+  // 1. Required field validation
+  if (
+    !title ||
+    !description ||
+    !category ||
+    !date ||
+    !location ||
+    total_seats === undefined ||
+    price === undefined
+  ) {
+    const error: any = new Error("All fields are required!");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // 2. String validation
+  if (
+    typeof title !== "string" ||
+    typeof description !== "string" ||
+    typeof category !== "string" ||
+    typeof location !== "string" ||
+    !title.trim() ||
+    !description.trim() ||
+    !category.trim() ||
+    !location.trim()
+  ) {
+    const error: any = new Error("Invalid event information!");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // 3. Date validation
+  const eventDate = new Date(date);
+
+  if (typeof date !== "string" || isNaN(eventDate.getTime())) {
+    const error: any = new Error("Invalid event date!");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // 4. Total seats validation
+  if (!Number.isInteger(Number(total_seats)) || Number(total_seats) <= 0) {
+    const error: any = new Error("Total seats must be greater than 0!");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // 5. Price validation
+  if (!Number.isFinite(Number(price)) || Number(price) < 0) {
+    const error: any = new Error("Price must be a valid non-negative number!");
+    error.statusCode = 400;
+    throw error;
+  }
 
   const result = await pool.query(
     `
@@ -22,23 +76,37 @@ const eventsCreateIntoDB = async (payload: any, organizerId: number) => {
     `,
     [
       organizerId,
-      title,
-      description,
-      category,
-      date,
-      location,
-      total_seats,
-      price,
+      title.trim(),
+      description.trim(),
+      category.trim(),
+      eventDate,
+      location.trim(),
+      Number(total_seats),
+      Number(price),
     ],
   );
 
   return result;
 };
 
-const getAllEventsIntoDb = async () => {
-  const result = await pool.query(`
-      SELECT * FROM events
-      `);
+const getAllEventsIntoDb = async (searchTerm?: string) => {
+  const search = searchTerm?.trim() || "";
+  const searchPattern = `%${search}%`;
+
+  const result = await pool.query(
+    `
+      SELECT *
+      FROM events
+      WHERE
+  $1 = ''
+  OR title ILIKE $2
+  OR description ILIKE $2
+  OR category ILIKE $2
+  OR location ILIKE $2
+      ORDER BY created_at DESC`,
+    [search, searchPattern],
+  );
+
   return result;
 };
 
@@ -97,6 +165,27 @@ const deletedEventsIntoDb = async (id: string, organizerId: number) => {
     throw new Error("Unauthorize access!");
   }
   // console.log(eventResult.rows[0].organizer_id, organizerId);
+
+  // Check confirmed bookings
+  const bookingResult = await pool.query(
+    `
+    SELECT COUNT(*) AS total_bookings
+    FROM bookings
+    WHERE event_id = $1
+    AND status = 'confirmed'
+  `,
+    [id],
+  );
+
+  const totalBookings = Number(bookingResult.rows[0].total_bookings);
+
+  if (totalBookings > 0) {
+    const error: any = new Error(
+      "Cannot delete event because confirmed bookings exist!",
+    );
+    error.statusCode = 409;
+    throw error;
+  }
   const result = await pool.query(
     `
      DELETE FROM events
@@ -106,7 +195,6 @@ const deletedEventsIntoDb = async (id: string, organizerId: number) => {
   );
   return result;
 };
-
 
 const eventsUpdateIntoDB = async (
   eventId: number,
@@ -159,8 +247,19 @@ const eventsUpdateIntoDB = async (
 
   // 3. available_seats cannot be updated directly
   if (available_seats !== undefined) {
+    const error: any = new Error("You cannot update available_seats directly!");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // Reject unknown fields
+  const unknownFields = Object.keys(payload).filter(
+    (field) => !allowedFields.includes(field),
+  );
+
+  if (unknownFields.length > 0) {
     const error: any = new Error(
-      "You cannot update available_seats directly!",
+      `Unknown fields are not allowed: ${unknownFields.join(", ")}`,
     );
     error.statusCode = 400;
     throw error;
@@ -215,9 +314,7 @@ const eventsUpdateIntoDB = async (
       [eventId],
     );
 
-    const soldTickets = Number(
-      bookingResult.rows[0].sold_tickets,
-    );
+    const soldTickets = Number(bookingResult.rows[0].sold_tickets);
 
     let newAvailableSeats = event.available_seats;
 
@@ -225,11 +322,8 @@ const eventsUpdateIntoDB = async (
     if (total_seats !== undefined) {
       const newTotalSeats = Number(total_seats);
 
-      if (
-        !Number.isInteger(newTotalSeats) ||
-        newTotalSeats < 0
-      ) {
-        const error: any = new Error("Invalid total seats!");
+      if (!Number.isInteger(newTotalSeats) || newTotalSeats <= 0) {
+        const error: any = new Error("Total seats must be greater than 0!");
         error.statusCode = 400;
         throw error;
       }
@@ -285,7 +379,6 @@ const eventsUpdateIntoDB = async (
     client.release();
   }
 };
-
 
 export const eventsService = {
   eventsCreateIntoDB,

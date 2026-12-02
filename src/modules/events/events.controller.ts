@@ -5,7 +5,10 @@ import { pool } from "../../db";
 const createEvents = async (req: Request, res: Response) => {
   try {
     const organizerId = Number(req.user.id);
-    const result = await eventsService.eventsCreateIntoDB(req.body, organizerId);
+    const result = await eventsService.eventsCreateIntoDB(
+      req.body,
+      organizerId,
+    );
 
     res.status(201).json({
       success: true,
@@ -23,18 +26,19 @@ const createEvents = async (req: Request, res: Response) => {
 
 const getAllEvents = async (req: Request, res: Response) => {
   try {
-    const result = await eventsService.getAllEventsIntoDb();
+    const search = typeof req.query.search === "string" ? req.query.search : "";
 
-    res.status(200).json({
+    const result = await eventsService.getAllEventsIntoDb(search);
+
+    return res.status(200).json({
       success: true,
-      message: "All Event get successfully!",
+      message: "All events retrieved successfully!",
       data: result.rows,
     });
   } catch (error: any) {
     res.status(500).json({
       success: false,
       message: error?.message,
-      error: error,
     });
   }
 };
@@ -42,12 +46,21 @@ const getAllEvents = async (req: Request, res: Response) => {
 const getSingleEvents = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    const eventId = Number(id);
+
+    // Validate event ID
+    if (!Number.isInteger(eventId) || eventId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid event ID!",
+      });
+    }
     const result = await eventsService.getSingleEventIntoDB(id as string);
 
     if (result.rowCount === 0) {
-      res.status(404).json({
+      return res.status(404).json({
         success: false,
-        message: "User Not Found",
+        message: "Event not found!",
       });
     }
 
@@ -69,12 +82,15 @@ const deletedEvents = async (req: Request, res: Response) => {
   try {
     const organizerId = Number(req.user.id);
     const { id } = req.params;
-    const result = await eventsService.deletedEventsIntoDb(id as string, organizerId);
+    const result = await eventsService.deletedEventsIntoDb(
+      id as string,
+      organizerId,
+    );
 
     if (result.rowCount === 0) {
       res.status(404).json({
         success: false,
-        message: "User Not Found",
+        message: "Event not found!",
       });
     }
 
@@ -123,7 +139,6 @@ const updateEvent = async (req: Request, res: Response) => {
     });
   }
 };
-
 
 export const eventsController = {
   createEvents,
